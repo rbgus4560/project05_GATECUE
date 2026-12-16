@@ -43,7 +43,7 @@
 
 ### 2-1. 시스템 아키텍처
 
-![얼굴 등록과 출입 판정 및 영상 관제 구성](AccessControl_UI/docs/images/system-architecture.png)
+![얼굴 등록과 출입 판정 및 영상 관제 구성](docs/06_시스템_구성도/01_시스템_구성도.png)
 
 - **등록 앱** · 등록할 직원을 선택하고 자세 안내에 따라 얼굴 샘플 수집
 - **인증 클라이언트** · 카메라 입력, 얼굴 식별 후보 전달, 로컬 영상 녹화
@@ -122,23 +122,33 @@ flowchart LR
 
 ```text
 .
-├─ AccessControl_UI/            # WPF 통합 서버·등록·인증 앱
-│  ├─ AccessControlServer/      # 서버와 관제 화면
-│  ├─ FaceAI/                   # 통합 Python 얼굴 분석
-│  ├─ Database/                 # DB 변경 SQL
-│  └─ docs/                     # 실행·설계·검증 문서
-└─ AccessControl_FaceAI_Python/ # 초기 독립 얼굴 분석 도구
+├─ GATEQUE_UI/
+│  ├─ GATEQUE.sln             # WPF 솔루션
+│  ├─ GATEQUE_Server/
+│  │  ├─ MainWindow.xaml      # 서버 관제 화면
+│  │  └─ AccessEventDatabase.cs  # 출입 이벤트 DB 처리
+│  ├─ GATEQUE_Enrollment/     # 얼굴 등록 앱
+│  ├─ GATEQUE_Client/         # 출입 인증 클라이언트
+│  ├─ Network/                # 서버·클라이언트 통신
+│  └─ Database/               # DB 변경 SQL
+├─ GATEQUE_AI/
+│  ├─ wpf_bridge.py           # WPF와 Python 얼굴 분석 연동
+│  ├─ face_engine.py          # 얼굴 분석 엔진
+│  ├─ segment_recorder.py     # 영상 구간 녹화
+│  └─ models/                 # 얼굴 분석 모델 파일
+└─ docs/                      # 실행·설계·검증 문서
 ```
+
+[WPF 앱](GATEQUE_UI/README.md) · [Python 얼굴 분석](GATEQUE_AI/README.md)
 
 ## 7. 설치 및 실행
 
-- [서버·클라이언트 시작 및 연결 안내](AccessControl_UI/docs/guides/STARTUP_UI_12_4_KO.md)
-- [AI 실행 환경 및 모델 준비](AccessControl_UI/FaceAI/README.md)
-- [실행·검사 명령](AccessControl_UI/docs/guides/COMMANDS.md)
+- [서버·클라이언트 시작 및 연결 안내](docs/04_설치와_실행/02_서버_자동연결과_화면사용.md)
+- [AI 실행 환경 및 모델 준비](GATEQUE_AI/README.md)
+- [실행·검사 명령](docs/04_설치와_실행/01_서버와_클라이언트_실행.md)
 
 ## 8. 관련 문서
 
-- [프로젝트 문서 목차](AccessControl_UI/docs/README.md)
-- [아래 방향 등록 수정 및 검증](AccessControl_UI/docs/fixes/GUIDED_DOWN_20261022_KO.md)
-- [트러블슈팅 기록](AccessControl_UI/docs/troubleshooting.md)
-- [Windows 검증 기록](AccessControl_UI/docs/validation/VALIDATION_STAGE12_4_WINDOWS.md)
+- [직원 얼굴 등록과 식별](docs/05_기능과_코드/02_직원_얼굴등록과_식별.md)
+- [출입 판정과 실시간 관제](docs/05_기능과_코드/04_출입판정과_실시간관제.md)
+- [출입 기록 영상 재생과 클립 추출](docs/05_기능과_코드/05_출입기록_영상재생과_클립추출.md)

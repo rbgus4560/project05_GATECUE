@@ -1,6 +1,6 @@
 **/bin/
 **/obj/
-AccessControl_UI/build-check/
+GATEQUE_UI/build-check/
 **/__pycache__/
 *.py[cod]
 .pytest_cache/
