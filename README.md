@@ -24,14 +24,15 @@
 
 ### 1-3. 기술 스택
 
-| Category | Technologies |
-| --- | --- |
-| Languages | C# · Python 3.11 |
-| Desktop UI | WPF · .NET 10 |
-| Face Analysis | dlib · DeepFace · ArcFace · MediaPipe |
-| Video Processing | OpenCV · JPEG · MP4 |
-| Networking | TCP/IP · TLS |
-| Database | PostgreSQL · Npgsql |
+| 영역 | 기술 | 용도 |
+| --- | --- | --- |
+| 데스크톱 화면 | C# · WPF · .NET 10 · WPF-UI | 관제 서버, 직원 얼굴 등록 앱, 구역 카메라 인증 클라이언트 구현 |
+| 얼굴 검출·등록 자세 | Python 3.11 · dlib · MediaPipe | dlib으로 얼굴 검출·눈 기준 정렬, MediaPipe로 얼굴 방향 분석 |
+| 얼굴 특징·식별 | DeepFace · ArcFace | 얼굴을 512차원 특징 벡터로 변환하고 등록된 직원의 특징과 비교 |
+| WPF·Python 연동 | C# 프로세스 실행 · JSON | WPF에서 Python 작업자를 실행하고 얼굴 분석 요청과 결과를 교환 |
+| 카메라·영상 | OpenCV · JPEG · MP4 | 카메라 프레임 처리, JPEG 관제 영상 전송, MP4 구간 녹화 및 클립 추출 |
+| 서버·클라이언트 통신 | TCP · TLS | 출입 판정 요청·응답과 관제 영상 전달, 보안 연결 설정 시 TLS 적용 |
+| DB 저장·조회 | PostgreSQL · Npgsql | 관제 서버에서 직원·얼굴 등록 정보, 출입 이벤트, 녹화 메타데이터 저장 및 조회 |
 
 ### 1-4. 실행 환경 및 지원 범위
 
